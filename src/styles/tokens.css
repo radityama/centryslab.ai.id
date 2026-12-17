@@ -1,0 +1,110 @@
+/* Figtree, SIL Open Font License 1.1. Self-hosted latin subset. */
+@font-face {
+  font-family: "Figtree";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/fonts/figtree-latin-400-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Figtree";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/assets/fonts/figtree-latin-500-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Figtree";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/assets/fonts/figtree-latin-600-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Figtree";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/assets/fonts/figtree-latin-700-normal.woff2") format("woff2");
+}
+
+/* Metric-adjusted Arial/Liberation Sans fallback: no layout shift during font swap. */
+@font-face {
+  font-family: "Figtree Fallback";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: local("Arial"), local("Liberation Sans"), local("Helvetica Neue");
+  size-adjust: 100.72%;
+  ascent-override: 94.32%;
+  descent-override: 24.82%;
+  line-gap-override: 0%;
+}
+
+:root {
+  /* Color */
+  --bg: #000;
+  --border: #0a0a0a;
+  --border-mobile: #151515;
+  --text: #fff;
+  --muted: #8e8e8e;
+  --footer: #4a4a4a;
+  --btn: #2d2d2d;
+  --btn-hover: #4e4e4e;
+  --card: #121212;
+  --sb-thumb: #2a2a2a;
+  --sb-thumb-hover: #3a3a3a;
+
+  /* Type */
+  --font: "Figtree", "Figtree Fallback", sans-serif;
+  --fs-hero: 36px;
+  --lh-hero: 39px;
+  --fs-hero-sm: 32px;
+  --lh-hero-sm: 36px;
+  --fs-title: 18px;
+  --lh-title: 20px;
+  --fs-name: 18px;
+  --lh-name: 20px;
+  --fs-body: 16px;
+  --lh-body: 20px;
+  --fs-btn: 14px;
+  --lh-btn: 20px;
+  --tracking-btn: -0.14px;
+  --fs-footer: 10px;
+  --lh-footer: 12px;
+
+  /* Space */
+  --s1: 4px;
+  --s2: 6px;
+  --s3: 10px;
+  --s4: 16px;
+  --s5: 24px;
+
+  /* Layout and shape */
+  --rail: 420px;
+  --rail-max: 460px;
+  --gutter: 10px;
+  --hero-max: 320px;
+  --spacer-min: 107px;
+  --r-card: 8px;
+  --r-icon: 6px;
+  --r-pill: 438px;
+  --r-scroll: 999px;
+  --shadow: none;
+
+  /* Motion */
+  --rise-duration: 0.7s;
+  --rise-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --rise-distance: 12px;
+  --hover-duration: 0.2s;
+  --hover-ease: ease;
+  --delay-1: 0.02s;
+  --delay-2: 0.08s;
+  --delay-3: 0.14s;
+  --delay-4: 0.2s;
+  --delay-5: 0.26s;
+  --delay-6: 0.32s;
+}

@@ -1,0 +1,13 @@
+.git
+.github
+node_modules
+dist
+reports
+reference/private
+.reference-cache
+test-results
+playwright-report
+.lighthouseci
+.env
+.env.*
+*.log

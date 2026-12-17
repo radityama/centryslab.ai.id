@@ -1,0 +1,97 @@
+name: Build, verify, and deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      image_tag:
+        description: "Existing GHCR image tag to redeploy (rollback)"
+        required: false
+        type: string
+
+permissions:
+  contents: read
+  packages: write
+
+env:
+  IMAGE_NAME: ghcr.io/${{ github.repository }}
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.3.14"
+      - run: bun install --frozen-lockfile
+      - run: bunx playwright install --with-deps chromium
+      - name: Staging verification (dummy content allowed)
+        run: ALLOW_DUMMY=true bun run verify
+      - name: Upload verification report
+        uses: actions/upload-artifact@v4
+        with:
+          name: verification-report
+          path: reference/verification-report.md
+
+  image:
+    needs: verify
+    if: github.event_name == 'push' || inputs.image_tag == ''
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ${{ env.IMAGE_NAME }}
+          tags: |
+            type=sha,format=long
+            type=raw,value=staging
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: deploy/Dockerfile
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          build-args: |
+            ALLOW_DUMMY=true
+            SITE_URL=https://example.com
+
+  deploy-staging:
+    needs: [verify, image]
+    if: github.event_name == 'push' || inputs.image_tag == ''
+    runs-on: ubuntu-latest
+    environment: staging
+    steps:
+      - name: Trigger Dokploy staging webhook
+        env:
+          DOKPLOY_WEBHOOK_URL: ${{ secrets.DOKPLOY_STAGING_WEBHOOK_URL }}
+          IMAGE_TAG: ${{ github.sha }}
+        run: |
+          test -n "$DOKPLOY_WEBHOOK_URL"
+          curl --fail --silent --show-error --request POST "$DOKPLOY_WEBHOOK_URL" \
+            --header "Content-Type: application/json" \
+            --data "{\"image\":\"${IMAGE_NAME}:${IMAGE_TAG}\",\"environment\":\"staging\"}"
+
+  rollback-staging:
+    if: github.event_name == 'workflow_dispatch' && inputs.image_tag != ''
+    runs-on: ubuntu-latest
+    environment: staging
+    steps:
+      - name: Trigger Dokploy staging rollback
+        env:
+          DOKPLOY_WEBHOOK_URL: ${{ secrets.DOKPLOY_STAGING_WEBHOOK_URL }}
+          IMAGE_TAG: ${{ inputs.image_tag }}
+        run: |
+          test -n "$DOKPLOY_WEBHOOK_URL"
+          curl --fail --silent --show-error --request POST "$DOKPLOY_WEBHOOK_URL" \
+            --header "Content-Type: application/json" \
+            --data "{\"image\":\"${IMAGE_NAME}:${IMAGE_TAG}\",\"environment\":\"staging\",\"rollback\":true}"
