@@ -13,4 +13,3 @@ export const content = {
 export type SiteContent = typeof content.site;
 export type AppContent = (typeof content.apps)[number];
 export type PrincipleContent = (typeof content.principles)[number];
-export { apps, principles, site };

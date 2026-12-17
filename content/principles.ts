@@ -1,62 +1,49 @@
 import type { z } from "zod";
 import type { principlesSchema } from "./schema";
 
-/**
- * Four short principles. Keep each label to one word plus a period.
- * Each body starts after the label on the same line and must fit in four lines
- * at 390 px and three lines at 768 px and wider.
- */
 export const principles: z.infer<typeof principlesSchema> = [
   {
     id: "method",
-    dummy: true,
     icon: {
-      src: "/assets/icons/principle-method.svg",
-      displayWidth: 20,
-      displayHeight: 20,
+      src: "/assets/icons/icon-design.svg",
+      width: 20,
+      height: 20,
       alt: "",
-      dummy: true,
     },
-    label: { value: "Method.", dummy: true },
-    body: { value: "Simple, honest choices shape each screen we make.", dummy: true },
+    label: "Design.",
+    body: "Simplicity and ease of use guide every decision.",
   },
   {
     id: "mission",
-    dummy: true,
     icon: {
-      src: "/assets/icons/principle-mission.svg",
-      displayWidth: 20,
-      displayHeight: 20,
+      src: "/assets/icons/icon-purpose.svg",
+      width: 20,
+      height: 20,
       alt: "",
-      dummy: true,
     },
-    label: { value: "Mission.", dummy: true },
-    body: { value: "Every feature needs a clear reason to be here.", dummy: true },
+    label: "Purpose.",
+    body: "Every app should have a clear reason to exist.",
   },
   {
     id: "deliberate",
-    dummy: true,
     icon: {
-      src: "/assets/icons/principle-deliberate.svg",
-      displayWidth: 20,
-      displayHeight: 20,
+      src: "/assets/icons/icon-excellence.svg",
+      width: 20,
+      height: 20,
       alt: "",
-      dummy: true,
     },
-    label: { value: "Deliberate.", dummy: true },
-    body: { value: "Careful craft shapes every detail.", dummy: true },
+    label: "Excellence.",
+    body: "Every detail shapes the experience.",
   },
   {
     id: "planet",
-    dummy: true,
     icon: {
-      src: "/assets/icons/principle-planet.svg",
-      displayWidth: 20,
-      displayHeight: 20,
+      src: "/assets/icons/icon-global.svg",
+      width: 20,
+      height: 20,
       alt: "",
-      dummy: true,
     },
-    label: { value: "Planet.", dummy: true },
-    body: { value: "Built for people in every market on the planet.", dummy: true },
+    label: "Global.",
+    body: "Built for users around the world, from day one.",
   },
 ];

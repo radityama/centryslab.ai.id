@@ -2,46 +2,38 @@ import type { z } from "zod";
 import type { appsSchema } from "./schema";
 
 /**
- * Row 1 is the active app. Row 2 uses the compact coming-soon row.
- * Keep names short (one line, no wrap) and taglines to one line at 390 px.
+ * Add as many entries as needed. "active" renders a full app card with a site link;
+ * "coming-soon" renders a compact row. Keep names short (one line at 390 px).
  */
 export const apps: z.infer<typeof appsSchema> = [
   {
-    id: "placeholder-app",
+    id: "centrys",
     status: "active",
-    dummy: true,
-    name: { value: "Placeholder", dummy: true },
-    tagline: { value: "A simple description for this app.", dummy: true },
+    name: "Centrys",
+    tagline: "Independent app studio.",
     icon: {
-      src: "/assets/app-icons/placeholder-app.png",
-      displayWidth: 42,
-      displayHeight: 42,
+      src: "/assets/app-icons/centrys.png",
+      width: 512,
+      height: 512,
       alt: "",
       radius: 6,
-      dummy: true,
     },
     site: {
-      href: { value: "https://example.com/placeholder", dummy: true },
-      label: { value: "Placeholder website", dummy: true },
-    },
-    stores: {
-      ios: { label: { value: "iOS", dummy: false }, href: { value: "#", dummy: true } },
-      android: { label: { value: "Android", dummy: false }, href: { value: "#", dummy: true } },
+      href: "https://centryslab.ai.id",
+      label: "Centrys website",
     },
   },
   {
-    id: "template-app",
+    id: "centrys-labs",
     status: "coming-soon",
-    dummy: true,
-    name: { value: "Template", dummy: true },
-    tagline: { value: "Beta.", dummy: true },
+    name: "Centrys Labs",
+    tagline: "Experiments in progress.",
     icon: {
-      src: "/assets/app-icons/template-app.png",
-      displayWidth: 42,
-      displayHeight: 42,
+      src: "/assets/app-icons/centrys-labs.png",
+      width: 512,
+      height: 512,
       alt: "",
       radius: 6,
-      dummy: true,
     },
   },
 ];

@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1.7
-FROM oven/bun:1.3.14 AS build
+FROM oven/bun:1.4.4 AS build
 WORKDIR /app
 
 COPY package.json bun.lock ./
@@ -7,15 +7,16 @@ RUN bun install --frozen-lockfile
 
 COPY . .
 
-ARG ALLOW_DUMMY=false
-ARG SITE_URL=https://example.com
+ARG SITE_URL=https://centryslab.ai.id
+ARG CONTACT_EMAIL=hello@centryslab.ai.id
 ENV SITE_URL=${SITE_URL}
-RUN if [ "${ALLOW_DUMMY}" = "true" ]; then ALLOW_DUMMY=true bun run build; else bun run build; fi
+ENV CONTACT_EMAIL=${CONTACT_EMAIL}
+RUN bun run build
 
 FROM caddy:2.10-alpine AS runtime
 
 COPY deploy/Caddyfile /etc/caddy/Caddyfile
-COPY --from=build /app/dist /srv
+COPY --from=build /app/out /srv
 
 EXPOSE 8080
 HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \

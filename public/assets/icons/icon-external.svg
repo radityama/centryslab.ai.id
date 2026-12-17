@@ -1,6 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
-  <g stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter">
-    <path d="M6.4 4.2H1.4v7.6h5M9.6 4.2h5v7.6h-5"/>
-    <path d="M5.2 8h5.6M8.6 5.8 10.8 8 8.6 10.2"/>
-  </g>
+<svg preserveAspectRatio="xMidYMid meet" overflow="visible" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="noun-link-2110800 (1) 2" clip-path="url(#clip0_0_28)">
+<path id="Union" d="M15.3589 4.31945L15.3575 4.47966H15.3589V9.76086H15.3602V11.6805L9.76071 11.6812L9.76002 9.76086L13.4378 9.76086L13.4371 6.23983H9.75794L9.75864 4.31945H15.3589ZM6.23898 4.32014L6.23967 6.24052H2.55913V9.75948H6.23967L6.23898 11.6799L0.639444 11.6792L0.639444 4.31945L6.23898 4.32014Z" fill="white"/>
+<rect id="Rectangle 7" width="1.44" height="3.52" transform="matrix(1.12392e-07 1 1 -6.32203e-08 6.24107 7.27992)" fill="white"/>
+</g>
+<defs>
+<clipPath id="clip0_0_28">
+<rect width="16" height="16" fill="white"/>
+</clipPath>
+</defs>
 </svg>

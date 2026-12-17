@@ -1,123 +1,81 @@
 import { z } from "zod";
 
-export const copyFieldSchema = z.object({
-  value: z.string().min(1),
-  dummy: z.boolean(),
-});
-
-export const emailFieldSchema = copyFieldSchema.extend({
-  value: z.string().email(),
-});
-
-export const hrefFieldSchema = z.object({
-  value: z.string().min(1),
-  dummy: z.boolean(),
-});
-
-export const imageAssetSchema = z.object({
-  src: z.string().startsWith("/assets/"),
-  displayWidth: z.number().int().positive(),
-  displayHeight: z.number().int().positive(),
-  alt: z.string(),
-  dummy: z.boolean(),
-});
-
-export const sourceImageSchema = z.object({
+const imageSchema = z.object({
   src: z.string().startsWith("/assets/"),
   width: z.number().int().positive(),
   height: z.number().int().positive(),
-  dummy: z.boolean(),
+  alt: z.string(),
 });
 
+const appIconSchema = imageSchema.extend({
+  radius: z.number().nonnegative(),
+});
+
+const textSchema = z.string().min(1);
+
 export const siteSchema = z.object({
-  siteUrl: copyFieldSchema,
+  siteUrl: z.string().url(),
   htmlLang: z.literal("en"),
-  themeColor: z.literal("#000000"),
-  companyName: copyFieldSchema,
-  title: copyFieldSchema,
-  description: copyFieldSchema,
-  shortDescription: copyFieldSchema,
-  legalName: copyFieldSchema,
-  email: emailFieldSchema,
-  contactLabel: copyFieldSchema,
+  themeColor: z.string().regex(/^#[0-9a-fA-F]{6}$/),
+  companyName: textSchema,
+  title: textSchema,
+  description: textSchema,
+  shortDescription: textSchema,
+  legalName: textSchema,
+  email: z.string().email(),
+  contactLabel: textSchema,
   hero: z.object({
-    lead: copyFieldSchema,
-    emphasis: copyFieldSchema,
+    lead: textSchema,
+    emphasis: textSchema,
   }),
   appsSection: z.object({
-    titleStrong: copyFieldSchema,
-    titleMuted: copyFieldSchema,
+    titleStrong: textSchema,
+    titleMuted: textSchema,
   }),
   approachSection: z.object({
-    titleStrong: copyFieldSchema,
-    titleMuted: copyFieldSchema,
+    titleStrong: textSchema,
+    titleMuted: textSchema,
   }),
-  footerLine: copyFieldSchema,
-  copyright: z.object({
-    year: z.number().int().min(2024).max(2100),
-    dummy: z.boolean(),
-  }),
+  footerLine: textSchema,
   brand: z.object({
-    mark: imageAssetSchema,
-    favicon: imageAssetSchema,
-    appleTouchIcon: imageAssetSchema,
-    ogImage: imageAssetSchema,
-    ogImageSource: sourceImageSchema,
+    mark: imageSchema,
+    favicon: imageSchema,
+    appleTouchIcon: imageSchema,
+    ogImage: imageSchema,
   }),
   ogImageWidth: z.number().int().positive(),
   ogImageHeight: z.number().int().positive(),
 });
 
-export const appIconSchema = imageAssetSchema.extend({
-  radius: z.number().nonnegative(),
-});
-
-export const storeLinkSchema = z.object({
-  label: copyFieldSchema,
-  href: hrefFieldSchema,
-});
-
 export const activeAppSchema = z.object({
   id: z.string().min(1),
   status: z.literal("active"),
-  dummy: z.boolean(),
-  name: copyFieldSchema,
-  tagline: copyFieldSchema,
+  name: textSchema,
+  tagline: textSchema,
   icon: appIconSchema,
   site: z.object({
-    href: hrefFieldSchema,
-    label: copyFieldSchema,
-  }),
-  stores: z.object({
-    ios: storeLinkSchema,
-    android: storeLinkSchema,
+    href: z.string().url(),
+    label: textSchema,
   }),
 });
 
 export const comingSoonAppSchema = z.object({
   id: z.string().min(1),
   status: z.literal("coming-soon"),
-  dummy: z.boolean(),
-  name: copyFieldSchema,
-  tagline: copyFieldSchema,
+  name: textSchema,
+  tagline: textSchema,
   icon: appIconSchema,
 });
 
 export const appSchema = z.union([activeAppSchema, comingSoonAppSchema]);
 
+export const appsSchema = z.array(appSchema).min(1);
+
 export const principleSchema = z.object({
   id: z.string().min(1),
-  dummy: z.boolean(),
-  icon: imageAssetSchema,
-  label: copyFieldSchema,
-  body: copyFieldSchema,
+  icon: imageSchema,
+  label: textSchema,
+  body: textSchema,
 });
-
-export const appsSchema = z
-  .array(appSchema)
-  .length(2)
-  .refine((items) => items[0]?.status === "active" && items[1]?.status === "coming-soon", {
-    message: "The layout has one active app followed by one coming-soon app.",
-  });
 
 export const principlesSchema = z.array(principleSchema).length(4);

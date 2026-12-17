@@ -4,9 +4,9 @@ services:
       context: .
       dockerfile: deploy/Dockerfile
       args:
-        ALLOW_DUMMY: "true"
-        SITE_URL: "https://example.com"
-    image: aster-studio-landing:local
+        SITE_URL: "https://centryslab.ai.id"
+        CONTACT_EMAIL: "hello@centryslab.ai.id"
+    image: centrys-site:local
     restart: unless-stopped
     ports:
       - "8080:8080"

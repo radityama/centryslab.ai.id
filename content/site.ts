@@ -1,89 +1,66 @@
 import type { z } from "zod";
 import type { siteSchema } from "./schema";
 
-/**
- * Replace every field marked dummy: true before a public launch.
- * Copy lengths and line counts mirror the measured reference layout.
- * See content/README.md for field guidance.
- */
 export const site: z.infer<typeof siteSchema> = {
-  siteUrl: { value: "https://example.com", dummy: true },
+  siteUrl: process.env.SITE_URL ?? "https://centryslab.ai.id",
   htmlLang: "en",
   themeColor: "#000000",
 
-  companyName: { value: "Aster", dummy: true },
-  title: { value: "Aster — Sample apps that make everyday life simpler", dummy: true },
-  description: {
-    value:
-      "Aster creates simple, purposeful demo apps that make daily life a little easier. Meet Placeholder, Template, and more.",
-    dummy: true,
-  },
-  shortDescription: {
-    value: "Aster builds simple, purposeful demo apps that make daily life a little easier.",
-    dummy: true,
-  },
-  legalName: { value: "Aster Sample Design Studio Ltd.", dummy: true },
+  companyName: "Centrys Labs",
+  title: "Centrys — Simple apps for everyday life",
+  description:
+    "Centrys Labs is an independent app studio building simple, purposeful apps that make everyday life a little easier.",
+  shortDescription: "Building apps that make everyday life a little better.",
+  legalName: "Centrys Labs",
 
   // The site never prints this address in the HTML. The build encodes it for the email script.
-  email: { value: "you@example.com", dummy: true },
-  contactLabel: { value: "Send a note!", dummy: true },
+  email: process.env.CONTACT_EMAIL ?? "hello@centryslab.ai.id",
+  contactLabel: "Get in touch",
 
   hero: {
     // Keep the trailing space: the two spans read as one sentence.
-    lead: { value: "Sample tools which make ", dummy: true },
-    emphasis: { value: "daily living a little simpler.", dummy: true },
+    lead: "Building apps that make",
+    emphasis: " everyday life a little better.",
   },
 
   appsSection: {
-    titleStrong: { value: "Demo Hub", dummy: true },
-    titleMuted: { value: "View samples.", dummy: true },
+    titleStrong: "Apps",
+    titleMuted: "Built by Centrys.",
   },
   approachSection: {
-    titleStrong: { value: "Our Standard.", dummy: true },
-    titleMuted: { value: "A few rules that guide our work.", dummy: true },
+    titleStrong: "Principles.",
+    titleMuted: "A few rules that guide our work.",
   },
 
-  footerLine: { value: "Made in Sample. Designed for everyone.", dummy: true },
-  copyright: { year: 2026, dummy: false },
+  footerLine: "Independent studio. Designed for everyone.",
 
   brand: {
     mark: {
-      src: "/assets/icons/aster-mark.svg",
-      displayWidth: 63,
-      displayHeight: 18,
-      alt: "Aster",
-      dummy: true,
+      src: "/assets/icons/centrys-mark.svg",
+      width: 234,
+      height: 64,
+      alt: "Centrys",
     },
     favicon: {
       src: "/assets/favicon.svg",
-      displayWidth: 32,
-      displayHeight: 32,
+      width: 32,
+      height: 32,
       alt: "",
-      dummy: true,
     },
     appleTouchIcon: {
       src: "/assets/apple-touch-icon.png",
-      displayWidth: 180,
-      displayHeight: 180,
+      width: 180,
+      height: 180,
       alt: "",
-      dummy: true,
     },
     ogImage: {
       src: "/assets/og-image.png",
-      displayWidth: 1536,
-      displayHeight: 1024,
-      alt: "Aster — sample open graph image",
-      dummy: true,
-    },
-    ogImageSource: {
-      src: "/assets/og-image.png",
-      width: 1536,
-      height: 1024,
-      dummy: true,
+      width: 1200,
+      height: 630,
+      alt: "Centrys — simple apps for everyday life",
     },
   },
 
-  // Declared social dimensions match the reference metadata. The source PNG measures 1536x1024.
   ogImageWidth: 1200,
   ogImageHeight: 630,
 };

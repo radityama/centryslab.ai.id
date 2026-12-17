@@ -6,17 +6,11 @@
   "files": {
     "includes": [
       "**",
-      "!reference",
-      "!dist",
-      "!reports",
+      "!.next",
+      "!out",
       "!node_modules",
       "!public/assets/fonts",
-      "!src/pages/index.html",
-      "!.reference-cache",
       "!.git",
-      "!test-results",
-      "!playwright-report",
-      "!.lighthouseci",
       "!public/assets/icons",
       "!public/assets/favicon.svg"
     ]

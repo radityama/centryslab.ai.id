@@ -1,13 +1,11 @@
 node_modules/
-dist/
-.reference-cache/
-reports/
+.next/
+out/
 *.log
 .DS_Store
 .env
 .env.*
 !.env.example
-reference/private/
+*.tsbuildinfo
 test-results/
 playwright-report/
-.lighthouseci/

@@ -69,8 +69,8 @@
 
 .mark {
   display: block;
-  width: 63px;
-  height: 18px;
+  width: 78px;
+  height: auto;
 }
 
 .btn {
@@ -92,12 +92,12 @@
   white-space: nowrap;
   transition:
     background var(--hover-duration) var(--hover-ease),
-    color var(--hover-duration) var(--hover-ease);
+    color var(--hover-duration) var(--hover-ease),
+    transform var(--hover-duration) var(--hover-ease);
 }
 
-.btn:hover {
-  background: var(--btn-hover);
-  color: var(--text);
+.btn:active {
+  transform: scale(0.95);
 }
 
 .btn--icon {
@@ -110,6 +110,7 @@
   display: block;
   width: 16px;
   height: 16px;
+  transition: transform var(--hover-duration) var(--hover-ease);
 }
 
 .hero {
@@ -167,6 +168,9 @@
   background: var(--card);
   border-radius: var(--r-card);
   box-shadow: var(--shadow);
+  transition:
+    transform var(--hover-duration) var(--hover-ease),
+    background-color var(--hover-duration) var(--hover-ease);
 }
 
 .app-card--row {
@@ -191,6 +195,7 @@
   object-fit: cover;
   display: block;
   flex-shrink: 0;
+  transition: transform var(--hover-duration) var(--hover-ease);
 }
 
 .app-copy {
@@ -206,12 +211,14 @@
   font-size: var(--fs-name);
   font-weight: 600;
   line-height: var(--lh-name);
-  text-decoration: none;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
   white-space: nowrap;
-}
-
-a.app-name:hover {
-  opacity: 0.75;
+  transition:
+    opacity var(--hover-duration) var(--hover-ease),
+    text-decoration-color var(--hover-duration) var(--hover-ease);
 }
 
 .app-desc {
@@ -247,6 +254,9 @@ a.app-name:hover {
   border-radius: var(--r-card);
   background: var(--card);
   box-shadow: var(--shadow);
+  transition:
+    transform var(--hover-duration) var(--hover-ease),
+    background-color var(--hover-duration) var(--hover-ease);
 }
 
 .principle__icon {
@@ -254,6 +264,7 @@ a.app-name:hover {
   height: 20px;
   display: block;
   object-fit: contain;
+  transition: transform var(--hover-duration) var(--hover-ease);
 }
 
 .principle__text {
@@ -283,6 +294,59 @@ a.app-name:hover {
   flex-shrink: 0;
 }
 
+.not-found {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s4);
+}
+
+.not-found__body {
+  color: var(--muted);
+  font-size: var(--fs-body);
+  font-weight: 600;
+  line-height: var(--lh-body);
+}
+
+@media (hover: hover) {
+  .btn:hover {
+    background: var(--btn-hover);
+    color: var(--text);
+    transform: translateY(-1px);
+  }
+
+  .btn--icon:hover img {
+    transform: translate(1px, -1px);
+  }
+
+  a.app-name:hover {
+    opacity: 0.75;
+    text-decoration-color: currentColor;
+  }
+
+  .app-card:hover {
+    background-color: var(--card-hover);
+    transform: translateY(-2px);
+  }
+
+  .app-card:hover .app-icon {
+    transform: rotate(-2deg) scale(1.06);
+  }
+
+  .principle:hover {
+    background-color: var(--card-hover);
+    transform: translateY(-2px);
+  }
+
+  .principle:hover .principle__icon {
+    transform: translateY(-1px) scale(1.08);
+  }
+}
+
+a.app-name:focus-visible {
+  text-decoration-color: currentColor;
+}
+
 @keyframes rise-in {
   from {
     opacity: 0;
@@ -292,6 +356,41 @@ a.app-name:hover {
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.985);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Scroll-driven reveal for cards; browsers without view timelines keep the load animation. */
+@supports (animation-timeline: view()) {
+  .app-card,
+  .principle {
+    animation-name: reveal-up;
+    animation-duration: 1s;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 70%;
+  }
+
+  .apps-list .app-card:nth-child(2n),
+  .principles .principle:nth-child(2n) {
+    animation-range: entry 10% entry 80%;
+  }
+
+  .apps-list .app-card:nth-child(3n),
+  .principles .principle:nth-child(3n) {
+    animation-range: entry 20% entry 90%;
   }
 }
 
@@ -353,8 +452,20 @@ a.app-name:hover {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .section {
+  .section,
+  .app-card,
+  .principle {
     animation: none;
+  }
+
+  .btn,
+  .btn--icon img,
+  .app-card,
+  .app-icon,
+  .app-name,
+  .principle,
+  .principle__icon {
+    transition: none;
   }
 }
 

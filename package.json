@@ -1,38 +1,30 @@
 {
-  "name": "aster-studio-landing",
+  "name": "centrys-site",
   "version": "1.0.0",
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "bun run scripts/dev.ts",
-    "build": "bun run scripts/build.ts",
-    "preview": "bun run scripts/serve.ts",
-    "content:check": "bun run scripts/content-check.ts",
-    "content:fit": "bun run scripts/content-fit.ts",
-    "verify": "bun run tests/verify/run.ts",
+    "dev": "next dev",
+    "build": "next build",
+    "preview": "bunx serve out",
     "lint": "biome check .",
     "format": "biome format --write .",
-    "validate:html": "html-validate dist/index.html",
-    "audit": "bun audit",
-    "lighthouse": "bun run scripts/lighthouse.ts",
-    "assets:generate": "bun run scripts/generate-assets.ts"
+    "typecheck": "tsc --noEmit",
+    "test": "bun test",
+    "check": "bun run lint && bun run typecheck && bun run test"
   },
   "dependencies": {
-    "@fontsource/figtree": "^5.3.1",
+    "next": "^16.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@axe-core/playwright": "^4.14.1",
     "@biomejs/biome": "^2.6.11",
-    "@capsizecss/metrics": "^4.5.0",
     "@types/bun": "^1.4.5",
-    "@types/pngjs": "^6.0.5",
-    "html-validate": "^11.29.0",
-    "lighthouse": "^13.8.0",
-    "lightningcss": "^1.33.0",
-    "playwright": "^1.66.0",
-    "pngjs": "^7.0.0",
-    "sharp": "^0.35.6",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
     "typescript": "^7.0.2"
   }
 }

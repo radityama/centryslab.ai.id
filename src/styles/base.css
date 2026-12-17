@@ -44,6 +44,20 @@ body {
   min-height: 100dvh;
 }
 
+::selection {
+  background: var(--text);
+  color: var(--bg);
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
 .page {
   min-height: 100vh;
   min-height: 100dvh;
