@@ -7,29 +7,25 @@ import type { appsSchema } from "./schema";
  */
 export const apps: z.infer<typeof appsSchema> = [
   {
-    id: "centrys",
-    status: "active",
-    name: "Centrys",
-    tagline: "Independent app studio.",
+    id: "pensum",
+    status: "coming-soon",
+    name: "Pensum | On Development",
+    tagline: "Pensum wraps coding-agent CLIs in a native chat UI.",
     icon: {
-      src: "/assets/app-icons/centrys.png",
+      src: "/assets/app-icons/pensum.png",
       width: 512,
       height: 512,
       alt: "",
       radius: 6,
     },
-    site: {
-      href: "https://centryslab.ai.id",
-      label: "Centrys website",
-    },
   },
   {
-    id: "centrys-labs",
+    id: "stagzero",
     status: "coming-soon",
-    name: "Centrys Labs",
+    name: "StageZero",
     tagline: "Experiments in progress.",
     icon: {
-      src: "/assets/app-icons/centrys-labs.png",
+      src: "/assets/app-icons/stagezero.svg",
       width: 512,
       height: 512,
       alt: "",

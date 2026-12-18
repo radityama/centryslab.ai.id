@@ -11,7 +11,7 @@ export const site: z.infer<typeof siteSchema> = {
   description:
     "Centrys Labs is an independent app studio building simple, purposeful apps that make everyday life a little easier.",
   shortDescription: "Building apps that make everyday life a little better.",
-  legalName: "Centrys Labs",
+  legalName: "Centrys Labs LLC",
 
   // The site never prints this address in the HTML. The build encodes it for the email script.
   email: process.env.CONTACT_EMAIL ?? "hello@centryslab.ai.id",
@@ -32,7 +32,7 @@ export const site: z.infer<typeof siteSchema> = {
     titleMuted: "A few rules that guide our work.",
   },
 
-  footerLine: "Independent studio. Designed for everyone.",
+  footerLine: "Made in Brazil. Designed for the world.",
 
   brand: {
     mark: {

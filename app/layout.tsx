@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { content } from "../content";
+import { HolidaySeason } from "../src/components/HolidaySeason";
 import "../src/styles/tokens.css";
 import "../src/styles/base.css";
 import "../src/styles/page.css";
@@ -39,7 +40,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <style>{".section--header .btn.email-link{display:none}"}</style>
         </noscript>
       </head>
-      <body>{children}</body>
+      <body>
+        <HolidaySeason />
+        {children}
+      </body>
     </html>
   );
 }

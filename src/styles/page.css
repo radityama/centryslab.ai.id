@@ -290,8 +290,71 @@
   white-space: nowrap;
 }
 
+.title-dot {
+  position: relative;
+  display: inline-block;
+}
+
+.title-dot__period {
+  transition: opacity var(--hover-duration) var(--hover-ease);
+}
+
+.title-dot__star {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0.55em;
+  height: 0.55em;
+  display: block;
+  color: currentColor;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0.4) rotate(-45deg);
+  transition:
+    opacity var(--hover-duration) var(--hover-ease),
+    transform var(--hover-duration) var(--hover-ease);
+}
+
+@media (hover: hover) {
+  .section-title:hover .title-dot__period {
+    opacity: 0;
+  }
+
+  .section-title:hover .title-dot__star {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1) rotate(0deg);
+  }
+}
+
+.section-title:focus-visible .title-dot__period {
+  opacity: 0;
+}
+
+.section-title:focus-visible .title-dot__star {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1) rotate(0deg);
+}
+
 .footer__right {
   flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s1);
+}
+
+.footer__flake {
+  width: 1em;
+  height: 1em;
+  display: block;
+  flex-shrink: 0;
+  color: var(--footer);
+  visibility: hidden;
+  opacity: 0;
+}
+
+html[data-season="holiday"] .footer__flake {
+  visibility: visible;
+  opacity: 1;
 }
 
 .not-found {
@@ -464,7 +527,9 @@ a.app-name:focus-visible {
   .app-icon,
   .app-name,
   .principle,
-  .principle__icon {
+  .principle__icon,
+  .title-dot__period,
+  .title-dot__star {
     transition: none;
   }
 }
